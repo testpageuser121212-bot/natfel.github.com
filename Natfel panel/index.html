@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';script-src 'self';style-src 'self' 'unsafe-inline';img-src 'self' blob: data:;font-src 'self';connect-src 'self' https://*.supabase.co wss://*.supabase.co;object-src 'none';base-uri 'none';form-action 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#013388">
+<title>Panel Natfel</title>
+<link rel="icon" href="icono-192.png"><link rel="apple-touch-icon" href="icono-180.png">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="art" viewBox="0 0 360 210">
+<ellipse cx="190" cy="200" rx="170" ry="9" fill="#00225e" opacity=".55"/><path d="M70 62q2-34 38-36h166q36 2 38 36v70H70z" fill="#8fd13f"/><path d="M191 26h83q36 2 38 36v70H191z" fill="#7cc02e"/><path d="M78 112q0-16 16-16h89q8 0 8 9v45H78z" fill="#a9df64"/><path d="M191 105q0-9 8-9h89q16 0 16 16v38H191z" fill="#9bd654"/><path d="M36 104q0-24 24-24t24 24v44h214v-44q0-24 24-24t24 24v62q0 16-16 16H52q-16 0-16-16z" fill="#6fb727"/><path d="M84 148h214v18H84z" fill="#5a991d"/><path d="M58 182h16l-4 18h-8zM308 182h16l-4 18h-8z" fill="#d3e9fb"/>
+<g fill="#fff"><circle cx="118" cy="60" r="20"/><circle cx="142" cy="48" r="26"/><circle cx="172" cy="56" r="22"/><circle cx="196" cy="68" r="15"/><circle cx="150" cy="74" r="22"/><circle cx="122" cy="80" r="13"/><circle cx="178" cy="80" r="14"/><circle cx="160" cy="98" r="9"/><circle cx="330" cy="84" r="15"/><circle cx="312" cy="78" r="12"/><circle cx="342" cy="98" r="10"/></g><g fill="#cfe6fa"><circle cx="150" cy="82" r="14"/><circle cx="176" cy="74" r="11"/><circle cx="124" cy="70" r="9"/></g><g fill="none" stroke="#fff" stroke-width="2.5"><circle cx="222" cy="22" r="11"/><circle cx="246" cy="6" r="5"/><circle cx="92" cy="18" r="7"/><circle cx="24" cy="66" r="9"/></g></symbol></defs></svg>
+
+<main id="entrada">
+ <div class="cielo"><img src="logo.png" alt="Natfel" width="760" height="508"><svg aria-hidden="true"><use href="#art"/></svg></div>
+ <form id="login" novalidate><h1>Panel Natfel</h1><p id="msg" role="status">Entra con tu correo y la misma clave de la app.</p>
+  <label>Correo<input id="correo" type="email" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+  <label>Clave<input id="clave" type="password" autocomplete="current-password"></label>
+  <label class="ck"><input type="checkbox" id="ver"> Mostrar clave</label>
+  <p id="err" role="alert"></p><button class="b" id="ok">Entrar</button></form>
+</main>
+
+<div id="panel" hidden>
+ <header id="top"><div class="w"><img src="logo.png" alt="Natfel"><b>Panel de servicios</b><span id="estado" role="status"></span><button id="salir" class="tb">Salir</button></div>
+ <nav aria-label="Secciones"><div class="w" id="tabs"></div></nav></header>
+ <div id="aviso" role="status" hidden><div class="w"><span></span><button class="tb" id="nodemo" hidden>Quitar ejemplo</button></div></div>
+ <section id="filtros" aria-label="Filtros"><div class="w">
+  <label>Periodo<select id="fper"></select></label>
+  <span id="fechas" hidden><label>Desde<input type="date" id="fd"></label><label>Hasta<input type="date" id="fh"></label></span>
+  <label>Quién fue<select id="ftra"></select></label>
+  <label class="gr">Buscar<input type="search" id="fbus" placeholder="Cliente, dirección, teléfono o N.º"></label></div></section>
+ <main id="v" class="w"></main>
+</div>
+<dialog id="det" aria-labelledby="dt"></dialog>
+<dialog id="luz" aria-label="Foto"></dialog>
+<div id="tip" role="tooltip" hidden></div>
+<script src="config.js"></script><script src="supabase.js"></script><script src="panel.js"></script>
+</body>
+</html>
